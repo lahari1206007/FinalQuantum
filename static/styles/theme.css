@@ -1,0 +1,207 @@
+/* Quantum Fraud Prototype – Theme Palette */
+:root {
+  --bg-0: #0b0a0b;            /* deep black */
+  --text-primary: #ddd6d4;     /* warm off-white */
+  --text-secondary: #a19f9f;   /* light gray */
+  --text-subtle: #726f6f;      /* medium gray */
+  --accent-surface: #3b3939;   /* charcoal for cards/panels */
+  --border-color: #726f6f;     /* medium gray borders */
+}
+
+html, body {
+  background: var(--bg-0) !important;
+  color: var(--text-primary) !important;
+}
+
+/* Typography */
+body, input, button, select, textarea {
+  color: var(--text-primary);
+}
+
+.muted, .subtle, .helper-text {
+  color: var(--text-subtle);
+}
+
+/* Containers */
+.header {
+  background: rgba(11, 10, 11, 0.85) !important;
+  border-bottom: 1px solid var(--border-color) !important;
+}
+
+.sidebar {
+  background: rgba(11, 10, 11, 0.9) !important;
+  border-right: 1px solid var(--border-color) !important;
+}
+
+.card,
+.results-section,
+.category-item,
+.result-item {
+  background: var(--accent-surface) !important;
+  border: 1px solid var(--border-color) !important;
+  color: var(--text-primary) !important;
+}
+
+/* Inputs */
+input[type="text"],
+input[type="password"],
+input[type="email"],
+textarea, select, .url-input {
+  background: rgba(221, 214, 212, 0.05) !important;
+  border: 1px solid var(--border-color) !important;
+  color: var(--text-primary) !important;
+}
+
+input::placeholder, .url-input::placeholder {
+  color: var(--text-secondary) !important;
+}
+
+.upload-area {
+  border: 2px dashed var(--border-color) !important;
+  background: rgba(221, 214, 212, 0.02) !important;
+}
+
+.upload-area:hover, .upload-area.dragover {
+  background: rgba(221, 214, 212, 0.06) !important;
+}
+
+/* Buttons */
+.btn {
+  background: var(--accent-surface) !important;
+  color: var(--text-primary) !important;
+  border: 1px solid var(--border-color) !important;
+}
+
+.btn:hover {
+  filter: brightness(1.1);
+  box-shadow: 0 4px 14px rgba(114, 111, 111, 0.25);
+}
+
+.btn.btn-secondary {
+  background: transparent !important;
+}
+
+/* Header brand */
+.logo h1, .logo p {
+  color: var(--text-primary) !important;
+  -webkit-text-fill-color: initial !important;
+  background: none !important;
+}
+
+.logo-icon {
+  background: var(--accent-surface) !important;
+  color: var(--text-primary) !important;
+}
+
+/* Status and alerts – shift to grayscale accents */
+.status-indicator,
+.quantum-status,
+.alert,
+.alert-success,
+.alert-error,
+.alert-info {
+  background: rgba(221, 214, 212, 0.06) !important;
+  border: 1px solid var(--border-color) !important;
+  color: var(--text-secondary) !important;
+}
+
+.spinner {
+  border-color: var(--border-color) !important;
+  border-top-color: var(--text-secondary) !important;
+}
+
+/* Hide Plotly mode bars and download icons */
+.js-plotly-plot .plotly .modebar {
+    display: none !important;
+}
+
+.js-plotly-plot .plotly .modebar-btn {
+    display: none !important;
+}
+
+/* Ensure charts are properly sized */
+.chart-container {
+    background: rgba(59, 57, 57, 0.3) !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: 8px !important;
+    padding: 20px !important;
+    margin: 10px 0 !important;
+    min-height: 300px !important;
+    position: relative !important;
+    overflow: hidden !important;
+}
+
+.chart-container canvas,
+.chart-container svg {
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 250px !important;
+}
+
+/* Chart grid layout */
+.charts-grid {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)) !important;
+    gap: 20px !important;
+    padding: 20px !important;
+}
+
+/* Individual chart styling */
+.chart-container h3 {
+    color: var(--text-primary) !important;
+    margin-bottom: 15px !important;
+    text-align: center !important;
+    font-size: 18px !important;
+}
+
+/* Chart loading states */
+.chart-container.loading {
+    opacity: 0.5 !important;
+    pointer-events: none !important;
+}
+
+/* Chart tooltips and legends */
+.chart-container .legend {
+    color: var(--text-primary) !important;
+    background: rgba(59, 57, 57, 0.8) !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: 4px !important;
+    padding: 8px !important;
+}
+
+/* D3.js specific styling */
+.chart-container svg text {
+    fill: var(--text-primary) !important;
+}
+
+.chart-container svg .axis line,
+.chart-container svg .axis path {
+    stroke: var(--border-color) !important;
+}
+
+.chart-container svg .axis text {
+    fill: var(--text-secondary) !important;
+}
+
+/* Login page container */
+.auth-container {
+  background: rgba(59, 57, 57, 0.9) !important;
+  color: var(--text-primary) !important;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35) !important;
+}
+
+.auth-container .btn-primary {
+  background: var(--accent-surface) !important;
+  color: var(--text-primary) !important;
+  border: 1px solid var(--border-color) !important;
+}
+
+.auth-container .btn-secondary {
+  background: transparent !important;
+  color: var(--text-secondary) !important;
+  border: 1px solid var(--border-color) !important;
+}
+
+.toggle-form a { color: var(--text-secondary) !important; }
+
+

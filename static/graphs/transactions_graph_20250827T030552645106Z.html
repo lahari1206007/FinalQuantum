@@ -1,0 +1,250 @@
+<html>
+    <head>
+        <meta charset="utf-8">
+        
+            <script src="lib/bindings/utils.js"></script>
+            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/dist/vis-network.min.css" integrity="sha512-WgxfT5LWjfszlPHXRmBWHkV2eceiWTOBvrKCNbdgDYTHrT2AeLCGbF4sZlZw3UMN3WtL0tGUoIAKsu8mllg/XA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/vis-network.min.js" integrity="sha512-LnvoEWDFrqGHlHmDD2101OrLcbsfkrzoSpvtSQtxK3RMnRV0eOkhhBN2dXHKRrUU8p2DGRTk35n4O8nWSVe1mQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+            
+        
+<center>
+<h1></h1>
+</center>
+
+<!-- <link rel="stylesheet" href="../node_modules/vis/dist/vis.min.css" type="text/css" />
+<script type="text/javascript" src="../node_modules/vis/dist/vis.js"> </script>-->
+        <link
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          integrity="sha384-eOJMYsd53ii+scO/bJGFsiCZc+5NDVN2yr8+0RDqr0Ql0h+rP48ckxlpbzKgwra6"
+          crossorigin="anonymous"
+        />
+        <script
+          src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/js/bootstrap.bundle.min.js"
+          integrity="sha384-JEW9xMcG8R+pH31jmWH6WWP0WintQrMb4s7ZOdauHnUtxwoG2vI5DkLtS3qm9Ekf"
+          crossorigin="anonymous"
+        ></script>
+
+
+        <center>
+          <h1></h1>
+        </center>
+        <style type="text/css">
+
+             #mynetwork {
+                 width: 100%;
+                 height: 700px;
+                 background-color: #ffffff;
+                 border: 1px solid lightgray;
+                 position: relative;
+                 float: left;
+             }
+
+             
+             #loadingBar {
+                 position:absolute;
+                 top:0px;
+                 left:0px;
+                 width: 100%;
+                 height: 700px;
+                 background-color:rgba(200,200,200,0.8);
+                 -webkit-transition: all 0.5s ease;
+                 -moz-transition: all 0.5s ease;
+                 -ms-transition: all 0.5s ease;
+                 -o-transition: all 0.5s ease;
+                 transition: all 0.5s ease;
+                 opacity:1;
+             }
+
+             #bar {
+                 position:absolute;
+                 top:0px;
+                 left:0px;
+                 width:20px;
+                 height:20px;
+                 margin:auto auto auto auto;
+                 border-radius:11px;
+                 border:2px solid rgba(30,30,30,0.05);
+                 background: rgb(0, 173, 246); /* Old browsers */
+                 box-shadow: 2px 0px 4px rgba(0,0,0,0.4);
+             }
+
+             #border {
+                 position:absolute;
+                 top:10px;
+                 left:10px;
+                 width:500px;
+                 height:23px;
+                 margin:auto auto auto auto;
+                 box-shadow: 0px 0px 4px rgba(0,0,0,0.2);
+                 border-radius:10px;
+             }
+
+             #text {
+                 position:absolute;
+                 top:8px;
+                 left:530px;
+                 width:30px;
+                 height:50px;
+                 margin:auto auto auto auto;
+                 font-size:22px;
+                 color: #000000;
+             }
+
+             div.outerBorder {
+                 position:relative;
+                 top:400px;
+                 width:600px;
+                 height:44px;
+                 margin:auto auto auto auto;
+                 border:8px solid rgba(0,0,0,0.1);
+                 background: rgb(252,252,252); /* Old browsers */
+                 background: -moz-linear-gradient(top,  rgba(252,252,252,1) 0%, rgba(237,237,237,1) 100%); /* FF3.6+ */
+                 background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,rgba(252,252,252,1)), color-stop(100%,rgba(237,237,237,1))); /* Chrome,Safari4+ */
+                 background: -webkit-linear-gradient(top,  rgba(252,252,252,1) 0%,rgba(237,237,237,1) 100%); /* Chrome10+,Safari5.1+ */
+                 background: -o-linear-gradient(top,  rgba(252,252,252,1) 0%,rgba(237,237,237,1) 100%); /* Opera 11.10+ */
+                 background: -ms-linear-gradient(top,  rgba(252,252,252,1) 0%,rgba(237,237,237,1) 100%); /* IE10+ */
+                 background: linear-gradient(to bottom,  rgba(252,252,252,1) 0%,rgba(237,237,237,1) 100%); /* W3C */
+                 filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#fcfcfc', endColorstr='#ededed',GradientType=0 ); /* IE6-9 */
+                 border-radius:72px;
+                 box-shadow: 0px 0px 10px rgba(0,0,0,0.2);
+             }
+             
+
+             
+
+             
+        </style>
+    </head>
+
+
+    <body>
+        <div class="card" style="width: 100%">
+            
+            
+            <div id="mynetwork" class="card-body"></div>
+        </div>
+
+        
+            <div id="loadingBar">
+              <div class="outerBorder">
+                <div id="text">0%</div>
+                <div id="border">
+                  <div id="bar"></div>
+                </div>
+              </div>
+            </div>
+        
+        
+
+        <script type="text/javascript">
+
+              // initialize global variables.
+              var edges;
+              var nodes;
+              var allNodes;
+              var allEdges;
+              var nodeColors;
+              var originalNodes;
+              var network;
+              var container;
+              var options, data;
+              var filter = {
+                  item : '',
+                  property : '',
+                  value : []
+              };
+
+              
+
+              
+
+              // This method is responsible for drawing the graph, returns the drawn network
+              function drawGraph() {
+                  var container = document.getElementById('mynetwork');
+
+                  
+
+                  // parsing and collecting nodes and edges from the python
+                  nodes = new vis.DataSet([{"color": "#52c41a", "id": "ACC030", "label": "ACC030", "shape": "dot"}, {"color": "#52c41a", "id": "ACC049", "label": "ACC049", "shape": "dot"}, {"color": "#ff4d4f", "id": "ACC045", "label": "ACC045", "shape": "dot"}, {"color": "#ff4d4f", "id": "ACC037", "label": "ACC037", "shape": "dot"}, {"color": "#ff4d4f", "id": "ACC041", "label": "ACC041", "shape": "dot"}, {"color": "#ff4d4f", "id": "ACC072", "label": "ACC072", "shape": "dot"}, {"color": "#ff4d4f", "id": "ACC104", "label": "ACC104", "shape": "dot"}, {"color": "#52c41a", "id": "ACC064", "label": "ACC064", "shape": "dot"}, {"color": "#ff4d4f", "id": "ACC085", "label": "ACC085", "shape": "dot"}, {"color": "#ff4d4f", "id": "ACC107", "label": "ACC107", "shape": "dot"}, {"color": "#ff4d4f", "id": "ACC095", "label": "ACC095", "shape": "dot"}, {"color": "#ff4d4f", "id": "ACC026", "label": "ACC026", "shape": "dot"}, {"color": "#ff4d4f", "id": "ACC137", "label": "ACC137", "shape": "dot"}, {"color": "#52c41a", "id": "ACC093", "label": "ACC093", "shape": "dot"}, {"color": "#52c41a", "id": "ACC131", "label": "ACC131", "shape": "dot"}, {"color": "#ff4d4f", "id": "ACC050", "label": "ACC050", "shape": "dot"}, {"color": "#52c41a", "id": "ACC094", "label": "ACC094", "shape": "dot"}, {"color": "#ff4d4f", "id": "ACC117", "label": "ACC117", "shape": "dot"}, {"color": "#52c41a", "id": "ACC126", "label": "ACC126", "shape": "dot"}, {"color": "#ff4d4f", "id": "ACC061", "label": "ACC061", "shape": "dot"}, {"color": "#52c41a", "id": "ACC034", "label": "ACC034", "shape": "dot"}, {"color": "#52c41a", "id": "ACC092", "label": "ACC092", "shape": "dot"}, {"color": "#52c41a", "id": "ACC103", "label": "ACC103", "shape": "dot"}, {"color": "#52c41a", "id": "ACC055", "label": "ACC055", "shape": "dot"}, {"color": "#ff4d4f", "id": "ACC067", "label": "ACC067", "shape": "dot"}, {"color": "#ff4d4f", "id": "ACC013", "label": "ACC013", "shape": "dot"}, {"color": "#52c41a", "id": "ACC150", "label": "ACC150", "shape": "dot"}, {"color": "#ff4d4f", "id": "ACC128", "label": "ACC128", "shape": "dot"}, {"color": "#ff4d4f", "id": "ACC005", "label": "ACC005", "shape": "dot"}, {"color": "#ff4d4f", "id": "ACC022", "label": "ACC022", "shape": "dot"}, {"color": "#52c41a", "id": "ACC042", "label": "ACC042", "shape": "dot"}, {"color": "#52c41a", "id": "ACC100", "label": "ACC100", "shape": "dot"}, {"color": "#ff4d4f", "id": "ACC053", "label": "ACC053", "shape": "dot"}, {"color": "#ff4d4f", "id": "ACC009", "label": "ACC009", "shape": "dot"}, {"color": "#52c41a", "id": "ACC123", "label": "ACC123", "shape": "dot"}, {"color": "#52c41a", "id": "ACC098", "label": "ACC098", "shape": "dot"}, {"color": "#52c41a", "id": "ACC135", "label": "ACC135", "shape": "dot"}, {"color": "#52c41a", "id": "ACC052", "label": "ACC052", "shape": "dot"}, {"color": "#ff4d4f", "id": "ACC065", "label": "ACC065", "shape": "dot"}, {"color": "#ff4d4f", "id": "ACC090", "label": "ACC090", "shape": "dot"}, {"color": "#52c41a", "id": "ACC125", "label": "ACC125", "shape": "dot"}, {"color": "#52c41a", "id": "ACC109", "label": "ACC109", "shape": "dot"}, {"color": "#52c41a", "id": "ACC007", "label": "ACC007", "shape": "dot"}, {"color": "#ff4d4f", "id": "ACC017", "label": "ACC017", "shape": "dot"}, {"color": "#52c41a", "id": "ACC130", "label": "ACC130", "shape": "dot"}, {"color": "#ff4d4f", "id": "ACC058", "label": "ACC058", "shape": "dot"}, {"color": "#52c41a", "id": "ACC023", "label": "ACC023", "shape": "dot"}, {"color": "#52c41a", "id": "ACC004", "label": "ACC004", "shape": "dot"}, {"color": "#52c41a", "id": "ACC136", "label": "ACC136", "shape": "dot"}, {"color": "#ff4d4f", "id": "ACC043", "label": "ACC043", "shape": "dot"}, {"color": "#52c41a", "id": "ACC145", "label": "ACC145", "shape": "dot"}, {"color": "#ff4d4f", "id": "ACC027", "label": "ACC027", "shape": "dot"}, {"color": "#ff4d4f", "id": "ACC059", "label": "ACC059", "shape": "dot"}, {"color": "#ff4d4f", "id": "ACC068", "label": "ACC068", "shape": "dot"}, {"color": "#ff4d4f", "id": "ACC035", "label": "ACC035", "shape": "dot"}, {"color": "#ff4d4f", "id": "ACC010", "label": "ACC010", "shape": "dot"}, {"color": "#ff4d4f", "id": "ACC036", "label": "ACC036", "shape": "dot"}, {"color": "#ff4d4f", "id": "ACC102", "label": "ACC102", "shape": "dot"}, {"color": "#52c41a", "id": "ACC119", "label": "ACC119", "shape": "dot"}, {"color": "#52c41a", "id": "ACC089", "label": "ACC089", "shape": "dot"}, {"color": "#ff4d4f", "id": "ACC140", "label": "ACC140", "shape": "dot"}, {"color": "#52c41a", "id": "ACC002", "label": "ACC002", "shape": "dot"}, {"color": "#ff4d4f", "id": "ACC132", "label": "ACC132", "shape": "dot"}, {"color": "#ff4d4f", "id": "ACC112", "label": "ACC112", "shape": "dot"}, {"color": "#52c41a", "id": "ACC146", "label": "ACC146", "shape": "dot"}, {"color": "#ff4d4f", "id": "ACC080", "label": "ACC080", "shape": "dot"}, {"color": "#ff4d4f", "id": "ACC028", "label": "ACC028", "shape": "dot"}, {"color": "#52c41a", "id": "ACC138", "label": "ACC138", "shape": "dot"}, {"color": "#52c41a", "id": "ACC084", "label": "ACC084", "shape": "dot"}, {"color": "#52c41a", "id": "ACC129", "label": "ACC129", "shape": "dot"}, {"color": "#52c41a", "id": "ACC060", "label": "ACC060", "shape": "dot"}, {"color": "#ff4d4f", "id": "ACC003", "label": "ACC003", "shape": "dot"}, {"color": "#ff4d4f", "id": "ACC116", "label": "ACC116", "shape": "dot"}, {"color": "#52c41a", "id": "ACC101", "label": "ACC101", "shape": "dot"}, {"color": "#52c41a", "id": "ACC044", "label": "ACC044", "shape": "dot"}, {"color": "#52c41a", "id": "ACC097", "label": "ACC097", "shape": "dot"}, {"color": "#52c41a", "id": "ACC134", "label": "ACC134", "shape": "dot"}, {"color": "#ff4d4f", "id": "ACC071", "label": "ACC071", "shape": "dot"}, {"color": "#52c41a", "id": "ACC075", "label": "ACC075", "shape": "dot"}, {"color": "#52c41a", "id": "ACC025", "label": "ACC025", "shape": "dot"}, {"color": "#52c41a", "id": "ACC081", "label": "ACC081", "shape": "dot"}, {"color": "#ff4d4f", "id": "ACC018", "label": "ACC018", "shape": "dot"}, {"color": "#52c41a", "id": "ACC011", "label": "ACC011", "shape": "dot"}, {"color": "#ff4d4f", "id": "ACC070", "label": "ACC070", "shape": "dot"}, {"color": "#ff4d4f", "id": "ACC024", "label": "ACC024", "shape": "dot"}, {"color": "#52c41a", "id": "ACC133", "label": "ACC133", "shape": "dot"}, {"color": "#ff4d4f", "id": "ACC088", "label": "ACC088", "shape": "dot"}, {"color": "#52c41a", "id": "ACC008", "label": "ACC008", "shape": "dot"}, {"color": "#ff4d4f", "id": "ACC091", "label": "ACC091", "shape": "dot"}, {"color": "#ff4d4f", "id": "ACC143", "label": "ACC143", "shape": "dot"}, {"color": "#ff4d4f", "id": "ACC032", "label": "ACC032", "shape": "dot"}, {"color": "#52c41a", "id": "ACC139", "label": "ACC139", "shape": "dot"}, {"color": "#ff4d4f", "id": "ACC106", "label": "ACC106", "shape": "dot"}, {"color": "#52c41a", "id": "ACC113", "label": "ACC113", "shape": "dot"}, {"color": "#52c41a", "id": "ACC105", "label": "ACC105", "shape": "dot"}, {"color": "#ff4d4f", "id": "ACC029", "label": "ACC029", "shape": "dot"}, {"color": "#ff4d4f", "id": "ACC121", "label": "ACC121", "shape": "dot"}, {"color": "#ff4d4f", "id": "ACC147", "label": "ACC147", "shape": "dot"}, {"color": "#52c41a", "id": "ACC033", "label": "ACC033", "shape": "dot"}, {"color": "#ff4d4f", "id": "ACC031", "label": "ACC031", "shape": "dot"}, {"color": "#ff4d4f", "id": "ACC087", "label": "ACC087", "shape": "dot"}, {"color": "#52c41a", "id": "ACC118", "label": "ACC118", "shape": "dot"}, {"color": "#52c41a", "id": "ACC099", "label": "ACC099", "shape": "dot"}, {"color": "#ff4d4f", "id": "ACC122", "label": "ACC122", "shape": "dot"}, {"color": "#52c41a", "id": "ACC111", "label": "ACC111", "shape": "dot"}, {"color": "#52c41a", "id": "ACC079", "label": "ACC079", "shape": "dot"}, {"color": "#ff4d4f", "id": "ACC127", "label": "ACC127", "shape": "dot"}, {"color": "#52c41a", "id": "ACC039", "label": "ACC039", "shape": "dot"}, {"color": "#52c41a", "id": "ACC074", "label": "ACC074", "shape": "dot"}, {"color": "#52c41a", "id": "ACC056", "label": "ACC056", "shape": "dot"}, {"color": "#ff4d4f", "id": "ACC077", "label": "ACC077", "shape": "dot"}, {"color": "#52c41a", "id": "ACC083", "label": "ACC083", "shape": "dot"}, {"color": "#ff4d4f", "id": "ACC076", "label": "ACC076", "shape": "dot"}, {"color": "#52c41a", "id": "ACC014", "label": "ACC014", "shape": "dot"}, {"color": "#52c41a", "id": "ACC078", "label": "ACC078", "shape": "dot"}, {"color": "#ff4d4f", "id": "ACC114", "label": "ACC114", "shape": "dot"}, {"color": "#ff4d4f", "id": "ACC016", "label": "ACC016", "shape": "dot"}, {"color": "#52c41a", "id": "ACC020", "label": "ACC020", "shape": "dot"}, {"color": "#52c41a", "id": "ACC047", "label": "ACC047", "shape": "dot"}, {"color": "#52c41a", "id": "ACC086", "label": "ACC086", "shape": "dot"}, {"color": "#ff4d4f", "id": "ACC148", "label": "ACC148", "shape": "dot"}, {"color": "#52c41a", "id": "ACC006", "label": "ACC006", "shape": "dot"}, {"color": "#52c41a", "id": "ACC096", "label": "ACC096", "shape": "dot"}, {"color": "#52c41a", "id": "ACC063", "label": "ACC063", "shape": "dot"}, {"color": "#52c41a", "id": "ACC038", "label": "ACC038", "shape": "dot"}, {"color": "#ff4d4f", "id": "ACC057", "label": "ACC057", "shape": "dot"}, {"color": "#ff4d4f", "id": "ACC142", "label": "ACC142", "shape": "dot"}, {"color": "#ff4d4f", "id": "ACC073", "label": "ACC073", "shape": "dot"}, {"color": "#52c41a", "id": "ACC124", "label": "ACC124", "shape": "dot"}, {"color": "#52c41a", "id": "ACC108", "label": "ACC108", "shape": "dot"}, {"color": "#52c41a", "id": "ACC082", "label": "ACC082", "shape": "dot"}, {"color": "#52c41a", "id": "ACC040", "label": "ACC040", "shape": "dot"}, {"color": "#52c41a", "id": "ACC021", "label": "ACC021", "shape": "dot"}, {"color": "#52c41a", "id": "ACC015", "label": "ACC015", "shape": "dot"}, {"color": "#52c41a", "id": "ACC149", "label": "ACC149", "shape": "dot"}, {"color": "#52c41a", "id": "ACC001", "label": "ACC001", "shape": "dot"}, {"color": "#52c41a", "id": "ACC054", "label": "ACC054", "shape": "dot"}, {"color": "#ff4d4f", "id": "ACC048", "label": "ACC048", "shape": "dot"}, {"color": "#52c41a", "id": "ACC019", "label": "ACC019", "shape": "dot"}, {"color": "#52c41a", "id": "ACC066", "label": "ACC066", "shape": "dot"}, {"color": "#52c41a", "id": "ACC012", "label": "ACC012", "shape": "dot"}, {"color": "#52c41a", "id": "ACC051", "label": "ACC051", "shape": "dot"}, {"color": "#52c41a", "id": "ACC141", "label": "ACC141", "shape": "dot"}, {"color": "#52c41a", "id": "ACC069", "label": "ACC069", "shape": "dot"}, {"color": "#52c41a", "id": "ACC115", "label": "ACC115", "shape": "dot"}, {"color": "#52c41a", "id": "ACC046", "label": "ACC046", "shape": "dot"}, {"color": "#52c41a", "id": "ACC062", "label": "ACC062", "shape": "dot"}, {"color": "#ff4d4f", "id": "ACC110", "label": "ACC110", "shape": "dot"}, {"color": "#52c41a", "id": "ACC120", "label": "ACC120", "shape": "dot"}, {"color": "#52c41a", "id": "ACC144", "label": "ACC144", "shape": "dot"}]);
+                  edges = new vis.DataSet([{"from": "ACC030", "to": "ACC049", "value": 1006448.91}, {"from": "ACC030", "to": "ACC071", "value": 1713065.01}, {"from": "ACC049", "to": "ACC020", "value": 4232297.05}, {"from": "ACC049", "to": "ACC068", "value": 4208130.0}, {"from": "ACC049", "to": "ACC059", "value": 3174317.64}, {"from": "ACC049", "to": "ACC050", "value": 3516026.01}, {"from": "ACC045", "to": "ACC037", "value": 3420436.2}, {"from": "ACC045", "to": "ACC117", "value": 4590593.07}, {"from": "ACC045", "to": "ACC097", "value": 2265970.19}, {"from": "ACC045", "to": "ACC083", "value": 4149335.32}, {"from": "ACC045", "to": "ACC003", "value": 4141681.16}, {"from": "ACC045", "to": "ACC088", "value": 199722.35}, {"from": "ACC045", "to": "ACC061", "value": 4254669.03}, {"from": "ACC045", "to": "ACC081", "value": 1666995.52}, {"from": "ACC037", "to": "ACC126", "value": 2716158.76}, {"from": "ACC037", "to": "ACC084", "value": 2067328.91}, {"from": "ACC037", "to": "ACC058", "value": 2996422.46}, {"from": "ACC037", "to": "ACC091", "value": 4200378.52}, {"from": "ACC037", "to": "ACC122", "value": 3115417.18}, {"from": "ACC037", "to": "ACC035", "value": 5478110.529999999}, {"from": "ACC037", "to": "ACC027", "value": 4018236.24}, {"from": "ACC037", "to": "ACC024", "value": 4518163.79}, {"from": "ACC037", "to": "ACC106", "value": 4252443.47}, {"from": "ACC037", "to": "ACC089", "value": 1205848.06}, {"from": "ACC037", "to": "ACC080", "value": 3892784.05}, {"from": "ACC037", "to": "ACC053", "value": 1492755.49}, {"from": "ACC037", "to": "ACC044", "value": 2033951.73}, {"from": "ACC041", "to": "ACC072", "value": 4306541.99}, {"from": "ACC041", "to": "ACC138", "value": 1297166.47}, {"from": "ACC041", "to": "ACC010", "value": 3767444.95}, {"from": "ACC041", "to": "ACC017", "value": 487631.94}, {"from": "ACC041", "to": "ACC004", "value": 2301790.21}, {"from": "ACC041", "to": "ACC117", "value": 458861.36}, {"from": "ACC041", "to": "ACC067", "value": 1830418.54}, {"from": "ACC072", "to": "ACC043", "value": 2803726.32}, {"from": "ACC072", "to": "ACC085", "value": 3618948.35}, {"from": "ACC072", "to": "ACC110", "value": 3548466.95}, {"from": "ACC072", "to": "ACC137", "value": 4220121.8}, {"from": "ACC072", "to": "ACC100", "value": 4108989.25}, {"from": "ACC072", "to": "ACC005", "value": 3067456.53}, {"from": "ACC072", "to": "ACC114", "value": 1342840.27}, {"from": "ACC104", "to": "ACC064", "value": 2770573.71}, {"from": "ACC104", "to": "ACC150", "value": 440702.56}, {"from": "ACC104", "to": "ACC107", "value": 3201783.35}, {"from": "ACC104", "to": "ACC090", "value": 3643511.07}, {"from": "ACC104", "to": "ACC028", "value": 4725936.58}, {"from": "ACC104", "to": "ACC027", "value": 4626052.94}, {"from": "ACC104", "to": "ACC065", "value": 3743358.57}, {"from": "ACC064", "to": "ACC043", "value": 2758446.45}, {"from": "ACC064", "to": "ACC006", "value": 2129442.66}, {"from": "ACC064", "to": "ACC032", "value": 692825.5}, {"from": "ACC064", "to": "ACC077", "value": 3077111.38}, {"from": "ACC085", "to": "ACC107", "value": 1493431.7}, {"from": "ACC085", "to": "ACC043", "value": 4870868.18}, {"from": "ACC085", "to": "ACC094", "value": 3960079.87}, {"from": "ACC085", "to": "ACC127", "value": 1664189.65}, {"from": "ACC085", "to": "ACC077", "value": 4445913.83}, {"from": "ACC085", "to": "ACC010", "value": 2395313.42}, {"from": "ACC085", "to": "ACC013", "value": 3747344.56}, {"from": "ACC085", "to": "ACC069", "value": 2834347.52}, {"from": "ACC107", "to": "ACC080", "value": 3329556.26}, {"from": "ACC107", "to": "ACC102", "value": 4733960.91}, {"from": "ACC107", "to": "ACC040", "value": 1536935.88}, {"from": "ACC107", "to": "ACC036", "value": 1849346.31}, {"from": "ACC107", "to": "ACC016", "value": 3215088.63}, {"from": "ACC107", "to": "ACC013", "value": 6025548.16}, {"from": "ACC107", "to": "ACC135", "value": 4309371.54}, {"from": "ACC107", "to": "ACC008", "value": 1555922.28}, {"from": "ACC095", "to": "ACC026", "value": 127825.48}, {"from": "ACC095", "to": "ACC048", "value": 3036986.28}, {"from": "ACC095", "to": "ACC019", "value": 1988871.07}, {"from": "ACC095", "to": "ACC093", "value": 1591518.89}, {"from": "ACC095", "to": "ACC076", "value": 3548916.75}, {"from": "ACC026", "to": "ACC137", "value": 252038.25}, {"from": "ACC026", "to": "ACC125", "value": 2086376.7}, {"from": "ACC026", "to": "ACC134", "value": 133851.95}, {"from": "ACC026", "to": "ACC129", "value": 3830804.85}, {"from": "ACC026", "to": "ACC086", "value": 365955.49}, {"from": "ACC026", "to": "ACC126", "value": 263345.54}, {"from": "ACC026", "to": "ACC087", "value": 111412.81}, {"from": "ACC026", "to": "ACC071", "value": 3075249.8}, {"from": "ACC026", "to": "ACC028", "value": 252796.95}, {"from": "ACC026", "to": "ACC043", "value": 268253.31}, {"from": "ACC026", "to": "ACC036", "value": 2051294.24}, {"from": "ACC026", "to": "ACC110", "value": 190257.23}, {"from": "ACC026", "to": "ACC102", "value": 4051604.31}, {"from": "ACC026", "to": "ACC082", "value": 2296951.61}, {"from": "ACC137", "to": "ACC117", "value": 1296244.48}, {"from": "ACC137", "to": "ACC116", "value": 2097202.23}, {"from": "ACC137", "to": "ACC111", "value": 303337.73}, {"from": "ACC137", "to": "ACC142", "value": 728240.87}, {"from": "ACC137", "to": "ACC019", "value": 202297.7}, {"from": "ACC137", "to": "ACC051", "value": 2890966.63}, {"from": "ACC137", "to": "ACC128", "value": 4276539.04}, {"from": "ACC137", "to": "ACC135", "value": 3192339.8}, {"from": "ACC137", "to": "ACC009", "value": 1482361.65}, {"from": "ACC093", "to": "ACC131", "value": 1378517.87}, {"from": "ACC093", "to": "ACC027", "value": 694096.94}, {"from": "ACC093", "to": "ACC079", "value": 854698.0}, {"from": "ACC131", "to": "ACC068", "value": 1303113.15}, {"from": "ACC131", "to": "ACC132", "value": 4827965.02}, {"from": "ACC131", "to": "ACC071", "value": 1070574.06}, {"from": "ACC131", "to": "ACC088", "value": 3800154.76}, {"from": "ACC131", "to": "ACC063", "value": 3175133.66}, {"from": "ACC131", "to": "ACC108", "value": 528599.37}, {"from": "ACC131", "to": "ACC126", "value": 3561442.6}, {"from": "ACC050", "to": "ACC094", "value": 1831825.59}, {"from": "ACC050", "to": "ACC103", "value": 2026223.84}, {"from": "ACC050", "to": "ACC028", "value": 126021.49}, {"from": "ACC050", "to": "ACC003", "value": 1613999.8}, {"from": "ACC050", "to": "ACC077", "value": 1465804.9}, {"from": "ACC050", "to": "ACC114", "value": 2879968.17}, {"from": "ACC050", "to": "ACC071", "value": 2224351.85}, {"from": "ACC050", "to": "ACC031", "value": 2172918.26}, {"from": "ACC050", "to": "ACC116", "value": 1531285.44}, {"from": "ACC050", "to": "ACC069", "value": 2092437.04}, {"from": "ACC094", "to": "ACC055", "value": 1827827.1}, {"from": "ACC117", "to": "ACC059", "value": 3599295.02}, {"from": "ACC117", "to": "ACC134", "value": 4963944.07}, {"from": "ACC117", "to": "ACC058", "value": 1841243.24}, {"from": "ACC117", "to": "ACC057", "value": 692380.55}, {"from": "ACC117", "to": "ACC032", "value": 3464392.29}, {"from": "ACC117", "to": "ACC092", "value": 3260528.7}, {"from": "ACC117", "to": "ACC119", "value": 2688634.78}, {"from": "ACC117", "to": "ACC018", "value": 329590.69}, {"from": "ACC117", "to": "ACC143", "value": 3833208.82}, {"from": "ACC117", "to": "ACC016", "value": 923350.02}, {"from": "ACC126", "to": "ACC140", "value": 2296888.78}, {"from": "ACC126", "to": "ACC016", "value": 339332.53}, {"from": "ACC126", "to": "ACC119", "value": 296910.27}, {"from": "ACC126", "to": "ACC051", "value": 2192263.01}, {"from": "ACC061", "to": "ACC034", "value": 2700682.05}, {"from": "ACC061", "to": "ACC022", "value": 2337145.96}, {"from": "ACC061", "to": "ACC083", "value": 3304035.03}, {"from": "ACC061", "to": "ACC001", "value": 1878548.59}, {"from": "ACC061", "to": "ACC021", "value": 4147282.55}, {"from": "ACC034", "to": "ACC022", "value": 3596725.97}, {"from": "ACC034", "to": "ACC118", "value": 4021784.55}, {"from": "ACC034", "to": "ACC097", "value": 2299122.64}, {"from": "ACC092", "to": "ACC103", "value": 4274099.45}, {"from": "ACC092", "to": "ACC127", "value": 4761263.31}, {"from": "ACC092", "to": "ACC075", "value": 762169.08}, {"from": "ACC092", "to": "ACC145", "value": 2823643.2}, {"from": "ACC092", "to": "ACC021", "value": 4344070.37}, {"from": "ACC092", "to": "ACC077", "value": 735538.95}, {"from": "ACC092", "to": "ACC142", "value": 1862655.4}, {"from": "ACC092", "to": "ACC001", "value": 829867.1}, {"from": "ACC103", "to": "ACC109", "value": 3309207.05}, {"from": "ACC103", "to": "ACC054", "value": 4649321.15}, {"from": "ACC103", "to": "ACC051", "value": 3108987.92}, {"from": "ACC103", "to": "ACC005", "value": 920948.89}, {"from": "ACC055", "to": "ACC017", "value": 1074018.75}, {"from": "ACC055", "to": "ACC016", "value": 535016.76}, {"from": "ACC055", "to": "ACC130", "value": 2270482.71}, {"from": "ACC055", "to": "ACC076", "value": 2704355.4}, {"from": "ACC067", "to": "ACC013", "value": 825434.36}, {"from": "ACC067", "to": "ACC065", "value": 2625697.65}, {"from": "ACC067", "to": "ACC024", "value": 2212808.4}, {"from": "ACC067", "to": "ACC021", "value": 4029933.16}, {"from": "ACC067", "to": "ACC081", "value": 593011.05}, {"from": "ACC067", "to": "ACC073", "value": 1722427.47}, {"from": "ACC067", "to": "ACC017", "value": 617544.04}, {"from": "ACC013", "to": "ACC136", "value": 2428195.64}, {"from": "ACC013", "to": "ACC017", "value": 4603201.62}, {"from": "ACC013", "to": "ACC114", "value": 236402.81}, {"from": "ACC013", "to": "ACC073", "value": 2666794.87}, {"from": "ACC013", "to": "ACC147", "value": 4098851.83}, {"from": "ACC013", "to": "ACC138", "value": 1996938.21}, {"from": "ACC013", "to": "ACC001", "value": 713342.29}, {"from": "ACC150", "to": "ACC128", "value": 2024932.01}, {"from": "ACC150", "to": "ACC100", "value": 1973307.8}, {"from": "ACC150", "to": "ACC038", "value": 433931.08}, {"from": "ACC150", "to": "ACC009", "value": 2400006.7}, {"from": "ACC128", "to": "ACC088", "value": 3234448.08}, {"from": "ACC128", "to": "ACC027", "value": 225856.49}, {"from": "ACC128", "to": "ACC118", "value": 3008357.84}, {"from": "ACC128", "to": "ACC075", "value": 4363532.93}, {"from": "ACC128", "to": "ACC133", "value": 4402561.86}, {"from": "ACC005", "to": "ACC022", "value": 2210508.1}, {"from": "ACC005", "to": "ACC016", "value": 1281884.48}, {"from": "ACC005", "to": "ACC122", "value": 1000145.93}, {"from": "ACC005", "to": "ACC069", "value": 4551199.02}, {"from": "ACC005", "to": "ACC114", "value": 2182383.13}, {"from": "ACC005", "to": "ACC084", "value": 4000136.03}, {"from": "ACC022", "to": "ACC008", "value": 4080096.62}, {"from": "ACC022", "to": "ACC125", "value": 4406978.24}, {"from": "ACC042", "to": "ACC100", "value": 2335407.35}, {"from": "ACC042", "to": "ACC056", "value": 3137268.55}, {"from": "ACC042", "to": "ACC078", "value": 1471676.56}, {"from": "ACC042", "to": "ACC052", "value": 2253252.86}, {"from": "ACC042", "to": "ACC060", "value": 1110602.13}, {"from": "ACC042", "to": "ACC083", "value": 2897680.28}, {"from": "ACC042", "to": "ACC124", "value": 1907226.75}, {"from": "ACC100", "to": "ACC130", "value": 4712156.42}, {"from": "ACC100", "to": "ACC140", "value": 3289554.25}, {"from": "ACC100", "to": "ACC018", "value": 4336410.54}, {"from": "ACC100", "to": "ACC091", "value": 4196197.7}, {"from": "ACC100", "to": "ACC149", "value": 1564780.44}, {"from": "ACC053", "to": "ACC009", "value": 1490352.83}, {"from": "ACC053", "to": "ACC008", "value": 471247.14}, {"from": "ACC053", "to": "ACC080", "value": 2125357.09}, {"from": "ACC053", "to": "ACC070", "value": 1268456.26}, {"from": "ACC053", "to": "ACC059", "value": 2344727.0}, {"from": "ACC009", "to": "ACC004", "value": 2146607.13}, {"from": "ACC009", "to": "ACC070", "value": 1071285.67}, {"from": "ACC009", "to": "ACC142", "value": 1387019.38}, {"from": "ACC009", "to": "ACC016", "value": 3214807.37}, {"from": "ACC009", "to": "ACC076", "value": 525188.93}, {"from": "ACC123", "to": "ACC098", "value": 4777989.23}, {"from": "ACC123", "to": "ACC028", "value": 1233055.18}, {"from": "ACC123", "to": "ACC015", "value": 3642801.65}, {"from": "ACC123", "to": "ACC106", "value": 1086116.52}, {"from": "ACC098", "to": "ACC007", "value": 4521197.75}, {"from": "ACC098", "to": "ACC121", "value": 4015077.21}, {"from": "ACC098", "to": "ACC113", "value": 1959655.23}, {"from": "ACC135", "to": "ACC052", "value": 2410810.24}, {"from": "ACC135", "to": "ACC087", "value": 915070.89}, {"from": "ACC135", "to": "ACC031", "value": 126974.94}, {"from": "ACC135", "to": "ACC145", "value": 633289.99}, {"from": "ACC135", "to": "ACC076", "value": 2930437.85}, {"from": "ACC135", "to": "ACC023", "value": 1699287.01}, {"from": "ACC135", "to": "ACC010", "value": 4471383.45}, {"from": "ACC052", "to": "ACC006", "value": 2953002.67}, {"from": "ACC052", "to": "ACC088", "value": 3232272.54}, {"from": "ACC065", "to": "ACC090", "value": 3355061.27}, {"from": "ACC065", "to": "ACC119", "value": 4866059.19}, {"from": "ACC065", "to": "ACC078", "value": 2542664.34}, {"from": "ACC090", "to": "ACC001", "value": 2084399.96}, {"from": "ACC090", "to": "ACC079", "value": 3797140.08}, {"from": "ACC090", "to": "ACC008", "value": 1961475.65}, {"from": "ACC090", "to": "ACC025", "value": 2556117.45}, {"from": "ACC125", "to": "ACC016", "value": 1835571.86}, {"from": "ACC125", "to": "ACC132", "value": 833653.36}, {"from": "ACC125", "to": "ACC120", "value": 2258884.79}, {"from": "ACC125", "to": "ACC073", "value": 4325921.62}, {"from": "ACC109", "to": "ACC007", "value": 2962173.08}, {"from": "ACC109", "to": "ACC068", "value": 295225.53}, {"from": "ACC109", "to": "ACC148", "value": 2687085.67}, {"from": "ACC109", "to": "ACC129", "value": 2634196.94}, {"from": "ACC109", "to": "ACC015", "value": 2148196.7}, {"from": "ACC109", "to": "ACC114", "value": 2049322.29}, {"from": "ACC007", "to": "ACC101", "value": 4468983.45}, {"from": "ACC007", "to": "ACC115", "value": 3788320.02}, {"from": "ACC017", "to": "ACC011", "value": 4116001.94}, {"from": "ACC017", "to": "ACC068", "value": 3166570.61}, {"from": "ACC017", "to": "ACC010", "value": 3181730.5}, {"from": "ACC017", "to": "ACC046", "value": 4880307.04}, {"from": "ACC017", "to": "ACC075", "value": 1115325.69}, {"from": "ACC017", "to": "ACC078", "value": 883813.19}, {"from": "ACC130", "to": "ACC006", "value": 1419917.0}, {"from": "ACC130", "to": "ACC038", "value": 2119676.28}, {"from": "ACC058", "to": "ACC023", "value": 4231123.89}, {"from": "ACC058", "to": "ACC106", "value": 3556346.91}, {"from": "ACC058", "to": "ACC047", "value": 6949481.19}, {"from": "ACC058", "to": "ACC029", "value": 2247298.0}, {"from": "ACC058", "to": "ACC008", "value": 1186942.9}, {"from": "ACC004", "to": "ACC140", "value": 3259194.11}, {"from": "ACC004", "to": "ACC147", "value": 4035146.18}, {"from": "ACC004", "to": "ACC102", "value": 3340943.46}, {"from": "ACC136", "to": "ACC043", "value": 736122.44}, {"from": "ACC136", "to": "ACC146", "value": 2532510.22}, {"from": "ACC043", "to": "ACC032", "value": 1008676.98}, {"from": "ACC043", "to": "ACC010", "value": 4136685.82}, {"from": "ACC043", "to": "ACC033", "value": 2311286.13}, {"from": "ACC043", "to": "ACC127", "value": 1361929.93}, {"from": "ACC145", "to": "ACC027", "value": 3405747.0}, {"from": "ACC145", "to": "ACC074", "value": 3317713.3}, {"from": "ACC145", "to": "ACC114", "value": 274703.55}, {"from": "ACC027", "to": "ACC091", "value": 3300866.94}, {"from": "ACC027", "to": "ACC142", "value": 2219685.54}, {"from": "ACC027", "to": "ACC143", "value": 3586981.47}, {"from": "ACC027", "to": "ACC081", "value": 2329718.13}, {"from": "ACC059", "to": "ACC057", "value": 3790474.17}, {"from": "ACC059", "to": "ACC122", "value": 398710.1}, {"from": "ACC059", "to": "ACC112", "value": 322159.58}, {"from": "ACC059", "to": "ACC036", "value": 851066.58}, {"from": "ACC059", "to": "ACC001", "value": 3221368.35}, {"from": "ACC068", "to": "ACC105", "value": 3343368.05}, {"from": "ACC068", "to": "ACC122", "value": 3931995.72}, {"from": "ACC068", "to": "ACC074", "value": 1487222.53}, {"from": "ACC068", "to": "ACC110", "value": 1704772.14}, {"from": "ACC068", "to": "ACC032", "value": 3742329.25}, {"from": "ACC068", "to": "ACC054", "value": 207972.63}, {"from": "ACC068", "to": "ACC134", "value": 4679881.69}, {"from": "ACC068", "to": "ACC003", "value": 867560.42}, {"from": "ACC035", "to": "ACC010", "value": 1097659.5}, {"from": "ACC035", "to": "ACC112", "value": 3607609.95}, {"from": "ACC035", "to": "ACC066", "value": 3033223.03}, {"from": "ACC035", "to": "ACC091", "value": 1211160.23}, {"from": "ACC035", "to": "ACC127", "value": 2114303.66}, {"from": "ACC035", "to": "ACC114", "value": 2335779.88}, {"from": "ACC010", "to": "ACC033", "value": 4428418.63}, {"from": "ACC010", "to": "ACC112", "value": 396251.12}, {"from": "ACC010", "to": "ACC108", "value": 445572.27}, {"from": "ACC010", "to": "ACC116", "value": 945950.97}, {"from": "ACC036", "to": "ACC102", "value": 789427.36}, {"from": "ACC036", "to": "ACC057", "value": 9253737.780000001}, {"from": "ACC102", "to": "ACC029", "value": 4135236.12}, {"from": "ACC102", "to": "ACC031", "value": 4592615.61}, {"from": "ACC119", "to": "ACC089", "value": 4983299.9}, {"from": "ACC089", "to": "ACC115", "value": 3480628.07}, {"from": "ACC140", "to": "ACC070", "value": 4238487.98}, {"from": "ACC140", "to": "ACC060", "value": 3106235.71}, {"from": "ACC140", "to": "ACC127", "value": 3231529.62}, {"from": "ACC140", "to": "ACC121", "value": 2018152.29}, {"from": "ACC140", "to": "ACC084", "value": 3346929.33}, {"from": "ACC140", "to": "ACC111", "value": 2642148.33}, {"from": "ACC140", "to": "ACC029", "value": 4038303.16}, {"from": "ACC002", "to": "ACC132", "value": 1319117.0}, {"from": "ACC002", "to": "ACC124", "value": 1678912.54}, {"from": "ACC002", "to": "ACC083", "value": 519068.68}, {"from": "ACC002", "to": "ACC060", "value": 2818253.28}, {"from": "ACC132", "to": "ACC105", "value": 2689550.95}, {"from": "ACC132", "to": "ACC148", "value": 2263165.84}, {"from": "ACC132", "to": "ACC079", "value": 2137220.99}, {"from": "ACC132", "to": "ACC069", "value": 1168901.63}, {"from": "ACC132", "to": "ACC147", "value": 4117443.59}, {"from": "ACC132", "to": "ACC138", "value": 1077654.88}, {"from": "ACC112", "to": "ACC146", "value": 406014.14}, {"from": "ACC112", "to": "ACC118", "value": 4610934.64}, {"from": "ACC112", "to": "ACC087", "value": 1415161.02}, {"from": "ACC112", "to": "ACC040", "value": 4735874.67}, {"from": "ACC146", "to": "ACC099", "value": 2612472.66}, {"from": "ACC080", "to": "ACC070", "value": 1123234.14}, {"from": "ACC080", "to": "ACC116", "value": 1505744.63}, {"from": "ACC080", "to": "ACC149", "value": 3646185.92}, {"from": "ACC080", "to": "ACC087", "value": 1485213.91}, {"from": "ACC028", "to": "ACC121", "value": 1205175.37}, {"from": "ACC028", "to": "ACC127", "value": 1127381.09}, {"from": "ACC028", "to": "ACC054", "value": 3368810.2}, {"from": "ACC028", "to": "ACC110", "value": 3843309.05}, {"from": "ACC028", "to": "ACC015", "value": 4259731.61}, {"from": "ACC138", "to": "ACC087", "value": 4211742.51}, {"from": "ACC138", "to": "ACC149", "value": 194510.59}, {"from": "ACC138", "to": "ACC141", "value": 2919914.03}, {"from": "ACC084", "to": "ACC008", "value": 2174884.38}, {"from": "ACC084", "to": "ACC014", "value": 3376679.32}, {"from": "ACC084", "to": "ACC073", "value": 4010034.29}, {"from": "ACC084", "to": "ACC054", "value": 4244559.94}, {"from": "ACC084", "to": "ACC057", "value": 3711483.98}, {"from": "ACC084", "to": "ACC115", "value": 1494674.48}, {"from": "ACC129", "to": "ACC060", "value": 2579553.89}, {"from": "ACC129", "to": "ACC031", "value": 1097553.41}, {"from": "ACC060", "to": "ACC015", "value": 3886770.59}, {"from": "ACC060", "to": "ACC062", "value": 3926064.79}, {"from": "ACC060", "to": "ACC142", "value": 4832856.96}, {"from": "ACC060", "to": "ACC081", "value": 3577311.91}, {"from": "ACC003", "to": "ACC148", "value": 1405517.2}, {"from": "ACC003", "to": "ACC048", "value": 3795183.18}, {"from": "ACC003", "to": "ACC116", "value": 3881509.27}, {"from": "ACC003", "to": "ACC077", "value": 826072.57}, {"from": "ACC101", "to": "ACC044", "value": 3143699.59}, {"from": "ACC101", "to": "ACC091", "value": 3458425.08}, {"from": "ACC101", "to": "ACC087", "value": 2663373.64}, {"from": "ACC101", "to": "ACC018", "value": 2428156.65}, {"from": "ACC044", "to": "ACC078", "value": 3874297.06}, {"from": "ACC044", "to": "ACC054", "value": 4814566.45}, {"from": "ACC044", "to": "ACC032", "value": 2652488.45}, {"from": "ACC097", "to": "ACC082", "value": 1371956.31}, {"from": "ACC097", "to": "ACC021", "value": 2391049.82}, {"from": "ACC134", "to": "ACC071", "value": 4722188.63}, {"from": "ACC134", "to": "ACC127", "value": 879252.38}, {"from": "ACC071", "to": "ACC115", "value": 3866701.08}, {"from": "ACC075", "to": "ACC025", "value": 491520.79}, {"from": "ACC081", "to": "ACC018", "value": 1326671.04}, {"from": "ACC081", "to": "ACC082", "value": 2454822.8}, {"from": "ACC018", "to": "ACC031", "value": 1474823.56}, {"from": "ACC018", "to": "ACC121", "value": 1406317.35}, {"from": "ACC011", "to": "ACC124", "value": 3223748.26}, {"from": "ACC011", "to": "ACC024", "value": 4904881.13}, {"from": "ACC070", "to": "ACC088", "value": 2624669.07}, {"from": "ACC070", "to": "ACC029", "value": 1069349.5}, {"from": "ACC024", "to": "ACC122", "value": 4193539.81}, {"from": "ACC024", "to": "ACC057", "value": 4564056.01}, {"from": "ACC024", "to": "ACC062", "value": 3998161.15}, {"from": "ACC024", "to": "ACC115", "value": 4713238.55}, {"from": "ACC133", "to": "ACC088", "value": 1292809.51}, {"from": "ACC133", "to": "ACC019", "value": 4905052.06}, {"from": "ACC088", "to": "ACC143", "value": 616258.07}, {"from": "ACC088", "to": "ACC105", "value": 292255.44}, {"from": "ACC088", "to": "ACC020", "value": 2530594.7}, {"from": "ACC008", "to": "ACC006", "value": 4343013.33}, {"from": "ACC091", "to": "ACC124", "value": 116388.67}, {"from": "ACC091", "to": "ACC057", "value": 2501182.11}, {"from": "ACC091", "to": "ACC048", "value": 2272271.62}, {"from": "ACC091", "to": "ACC001", "value": 4781924.37}, {"from": "ACC143", "to": "ACC142", "value": 3426278.32}, {"from": "ACC143", "to": "ACC087", "value": 216519.91}, {"from": "ACC143", "to": "ACC031", "value": 4035622.14}, {"from": "ACC143", "to": "ACC114", "value": 728718.23}, {"from": "ACC032", "to": "ACC139", "value": 2680755.15}, {"from": "ACC032", "to": "ACC051", "value": 2814375.04}, {"from": "ACC139", "to": "ACC105", "value": 818227.25}, {"from": "ACC106", "to": "ACC113", "value": 1294630.7}, {"from": "ACC106", "to": "ACC078", "value": 4214551.08}, {"from": "ACC106", "to": "ACC054", "value": 2524853.71}, {"from": "ACC113", "to": "ACC096", "value": 4707369.64}, {"from": "ACC105", "to": "ACC029", "value": 1157315.88}, {"from": "ACC029", "to": "ACC033", "value": 3112955.99}, {"from": "ACC029", "to": "ACC006", "value": 2429184.12}, {"from": "ACC121", "to": "ACC031", "value": 4097203.05}, {"from": "ACC121", "to": "ACC122", "value": 551145.59}, {"from": "ACC147", "to": "ACC039", "value": 1512526.16}, {"from": "ACC147", "to": "ACC047", "value": 1653845.86}, {"from": "ACC147", "to": "ACC148", "value": 985098.37}, {"from": "ACC147", "to": "ACC040", "value": 3085498.94}, {"from": "ACC147", "to": "ACC021", "value": 1126476.45}, {"from": "ACC033", "to": "ACC115", "value": 448593.74}, {"from": "ACC031", "to": "ACC054", "value": 525308.23}, {"from": "ACC087", "to": "ACC141", "value": 3793682.9}, {"from": "ACC087", "to": "ACC077", "value": 3025259.47}, {"from": "ACC118", "to": "ACC099", "value": 4191170.57}, {"from": "ACC118", "to": "ACC046", "value": 3241945.79}, {"from": "ACC118", "to": "ACC077", "value": 1507532.65}, {"from": "ACC118", "to": "ACC073", "value": 1129542.02}, {"from": "ACC099", "to": "ACC020", "value": 3067895.28}, {"from": "ACC099", "to": "ACC047", "value": 4905480.67}, {"from": "ACC122", "to": "ACC110", "value": 1493460.03}, {"from": "ACC111", "to": "ACC079", "value": 427580.04}, {"from": "ACC111", "to": "ACC110", "value": 3825051.22}, {"from": "ACC127", "to": "ACC114", "value": 2144134.15}, {"from": "ACC074", "to": "ACC078", "value": 4536799.83}, {"from": "ACC074", "to": "ACC056", "value": 649022.89}, {"from": "ACC074", "to": "ACC057", "value": 1598135.87}, {"from": "ACC074", "to": "ACC073", "value": 4994693.8}, {"from": "ACC056", "to": "ACC076", "value": 3773196.54}, {"from": "ACC056", "to": "ACC115", "value": 356175.75}, {"from": "ACC077", "to": "ACC124", "value": 3412106.03}, {"from": "ACC077", "to": "ACC096", "value": 2194543.85}, {"from": "ACC077", "to": "ACC148", "value": 3513396.03}, {"from": "ACC076", "to": "ACC048", "value": 2306449.7}, {"from": "ACC114", "to": "ACC096", "value": 2936493.72}, {"from": "ACC114", "to": "ACC066", "value": 4731214.22}, {"from": "ACC114", "to": "ACC020", "value": 4455373.76}, {"from": "ACC016", "to": "ACC020", "value": 3899402.1}, {"from": "ACC016", "to": "ACC063", "value": 2671987.1}, {"from": "ACC016", "to": "ACC046", "value": 1195399.3}, {"from": "ACC020", "to": "ACC038", "value": 3723682.85}, {"from": "ACC020", "to": "ACC115", "value": 1472798.75}, {"from": "ACC086", "to": "ACC148", "value": 4232686.02}, {"from": "ACC148", "to": "ACC144", "value": 2351081.87}, {"from": "ACC006", "to": "ACC082", "value": 2277016.11}, {"from": "ACC063", "to": "ACC046", "value": 3007476.7}, {"from": "ACC063", "to": "ACC149", "value": 3340654.91}, {"from": "ACC063", "to": "ACC021", "value": 1604774.94}, {"from": "ACC124", "to": "ACC149", "value": 3332557.34}, {"from": "ACC108", "to": "ACC120", "value": 734609.4}, {"from": "ACC040", "to": "ACC012", "value": 311245.85}, {"from": "ACC001", "to": "ACC051", "value": 4128505.01}, {"from": "ACC001", "to": "ACC141", "value": 4135118.6}, {"from": "ACC054", "to": "ACC048", "value": 2229905.35}, {"from": "ACC062", "to": "ACC110", "value": 3510983.63}]);
+
+                  nodeColors = {};
+                  allNodes = nodes.get({ returnType: "Object" });
+                  for (nodeId in allNodes) {
+                    nodeColors[nodeId] = allNodes[nodeId].color;
+                  }
+                  allEdges = edges.get({ returnType: "Object" });
+                  // adding nodes and edges to the graph
+                  data = {nodes: nodes, edges: edges};
+
+                  var options = {
+    "configure": {
+        "enabled": false
+    },
+    "edges": {
+        "color": {
+            "inherit": true
+        },
+        "smooth": {
+            "enabled": true,
+            "type": "dynamic"
+        }
+    },
+    "interaction": {
+        "dragNodes": true,
+        "hideEdgesOnDrag": false,
+        "hideNodesOnDrag": false
+    },
+    "physics": {
+        "enabled": true,
+        "stabilization": {
+            "enabled": true,
+            "fit": true,
+            "iterations": 1000,
+            "onlyDynamicEdges": false,
+            "updateInterval": 50
+        }
+    }
+};
+
+                  
+
+
+                  
+
+                  network = new vis.Network(container, data, options);
+
+                  
+
+                  
+
+                  
+
+
+                  
+                      network.on("stabilizationProgress", function(params) {
+                          document.getElementById('loadingBar').removeAttribute("style");
+                          var maxWidth = 496;
+                          var minWidth = 20;
+                          var widthFactor = params.iterations/params.total;
+                          var width = Math.max(minWidth,maxWidth * widthFactor);
+                          document.getElementById('bar').style.width = width + 'px';
+                          document.getElementById('text').innerHTML = Math.round(widthFactor*100) + '%';
+                      });
+                      network.once("stabilizationIterationsDone", function() {
+                          document.getElementById('text').innerHTML = '100%';
+                          document.getElementById('bar').style.width = '496px';
+                          document.getElementById('loadingBar').style.opacity = 0;
+                          // really clean the dom element
+                          setTimeout(function () {document.getElementById('loadingBar').style.display = 'none';}, 500);
+                      });
+                  
+
+                  return network;
+
+              }
+              drawGraph();
+        </script>
+    </body>
+</html>
