@@ -125,7 +125,7 @@ class UIController {
             const result = await this.apiClient.uploadTransactions(this.uploadedFiles.transactions);
             console.log('API response:', result);
 
-            if (result.status === 'success') {
+            if (result.success) {
                 this.showAlert('Transaction analysis completed successfully', 'success');
                 this.displayTransactionResults(result.data);
             } else {
@@ -152,7 +152,7 @@ class UIController {
         try {
             const result = await this.apiClient.uploadUrls(this.uploadedFiles.urls);
 
-            if (result.status === 'success') {
+            if (result.success) {
                 this.showAlert('URL analysis completed successfully', 'success');
                 this.displayUrlResults(result.data);
             } else {
@@ -181,7 +181,7 @@ class UIController {
         try {
             const result = await this.apiClient.checkUrl(url);
 
-            if (result.status === 'success') {
+            if (result.success) {
                 this.showAlert(`URL analysis: ${result.data.prediction} (Risk: ${(result.data.risk_score * 100).toFixed(1)}%)`, 'info');
                 this.displayUrlCheckResult(result.data);
             } else {
@@ -209,7 +209,7 @@ class UIController {
         try {
             const result = await this.apiClient.sendChat(message);
 
-            if (result.status === 'success') {
+            if (result.success) {
                 this.displayChatResponse(result.data.response);
                 chatInput.value = '';
             } else {

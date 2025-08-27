@@ -30,13 +30,13 @@ def answer_with_llm(message: str, detection_memory: Dict[str, Any]) -> str:
         else:
             return "I don't have phishing analysis results yet. Please upload URL data first."
     
-    # General queries
-    elif any(word in message_lower for word in ['help', 'what', 'how', 'explain']):
+    # Help explicitly requested
+    elif 'help' in message_lower:
         return _generate_help_response(detection_memory)
     
-    # Default response
+    # Default: summarize latest available results
     else:
-        return "I can help you understand the fraud detection results. Ask me about suspicious transactions, phishing URLs, or request an explanation of the analysis."
+        return _generate_summary_response(detection_memory)
 
 
 def _generate_transaction_response(message: str, detection_memory: Dict[str, Any]) -> str:
@@ -125,5 +125,42 @@ def _generate_help_response(detection_memory: Dict[str, Any]) -> str:
     help_text += "\n• 'What clusters were identified?'"
     
     return help_text
+
+
+def _generate_summary_response(detection_memory: Dict[str, Any]) -> str:
+    """Generate a concise summary of the latest available results"""
+    has_transaction_data = bool(detection_memory.get("transactions"))
+    has_phishing_data = bool(detection_memory.get("phishing"))
+
+    parts: List[str] = []
+
+    if has_transaction_data:
+        transactions = detection_memory.get("transactions", {})
+        latest_run = list(transactions.keys())[-1]
+        data = transactions[latest_run]
+        clusters = data.get("clusters_detected", 0)
+        fraud_nodes = data.get("fraud_nodes", [])
+        method = data.get("method_used", "analysis")
+        summary = data.get("summary", {})
+        parts.append(
+            f"Transactions: {clusters} clusters, {len(fraud_nodes)} suspicious accounts, "
+            f"method={method}, nodes={summary.get('num_nodes', 'N/A')}, edges={summary.get('num_edges', 'N/A')}"
+        )
+
+    if has_phishing_data:
+        phishing = detection_memory.get("phishing", {})
+        latest_run = list(phishing.keys())[-1]
+        data = phishing[latest_run]
+        results = data.get("results", [])
+        total = len(results)
+        phishing_count = sum(1 for r in results if r.get("prediction") == "phishing")
+        parts.append(
+            f"URLs: {total} analyzed, {phishing_count} flagged as phishing"
+        )
+
+    if parts:
+        return " | ".join(parts)
+    
+    return "I don't have any analysis results yet. Please upload data and run the analysis."
 
 
